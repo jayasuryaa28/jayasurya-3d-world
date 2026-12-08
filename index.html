@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORVAE — Where Vision Becomes Legacy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Marcellus&family=Marcellus+SC&family=Sora:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="webgl"></canvas>
+    <canvas id="mosaic-transition" aria-hidden="true"></canvas>
+
+    <div id="cinematic-overlay" aria-hidden="true"></div>
+    <div id="story-grade" aria-hidden="true"></div>
+    <div id="story-shade" aria-hidden="true"></div>
+
+    <div
+      id="ui-root"
+      data-titles="v4"
+      data-tag="v4"
+      data-know="v3"
+      data-rail="v6"
+      data-side="left"
+    >
+      <div class="ui-shade" aria-hidden="true"></div>
+
+      <!-- Persistent Top Bar -->
+      <header class="ui-top">
+        <div class="ui-top__left">
+          <button
+            class="ui-logo-chip"
+            id="btn-logo"
+            type="button"
+            aria-label="ORVAE — back to Chapter 1"
+          >
+            <svg viewBox="0 0 24 26" fill="none" aria-hidden="true">
+              <path
+                d="M4 23V11.5C4 6.80558 7.58172 3 12 3C16.4183 3 20 6.80558 20 11.5V23H15.5V12.5C15.5 10.2909 13.933 8.5 12 8.5C10.067 8.5 8.5 10.2909 8.5 12.5V23H4Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+
+          <button class="ui-pill ui-about-btn" id="btn-about" type="button">
+            <span class="ui-roll" data-text="ABOUT">ABOUT</span>
+          </button>
+        </div>
+
+        <div class="ui-top__right">
+          <button
+            class="ui-pill ui-sound is-off"
+            id="btn-music"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="ui-roll" data-text="MUSIC">MUSIC</span>
+            <svg
+              class="ui-sound__wave"
+              viewBox="0 0 24 12"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                class="ui-sound__path"
+                d="M0 6 Q 3 1, 6 6 T 12 6 T 18 6 T 24 6 T 30 6 T 36 6"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Persistent Right Chapter Rail -->
+      <nav class="ui-rail" aria-label="Chapters">
+        <button
+          class="ui-rail__pt is-active"
+          data-chapter-idx="0"
+          type="button"
+          title="I · Where Vision Becomes Legacy"
+          aria-label="Chapter 1: Where Vision Becomes Legacy"
+        >
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path
+              class="rail-stroke"
+              d="M6 23V13C6 8.58172 9.58172 5 14 5C18.4183 5 22 8.58172 22 13V23"
+            />
+            <path class="rail-stroke" d="M4 23H24" />
+            <path
+              class="rail-stroke"
+              d="M10.5 23V14.5C10.5 12.567 12.067 11 14 11C15.933 11 17.5 12.567 17.5 14.5V23"
+            />
+          </svg>
+        </button>
+        <span class="ui-rail__seg" aria-hidden="true"></span>
+
+        <button
+          class="ui-rail__pt"
+          data-chapter-idx="1"
+          type="button"
+          title="II · The First Step Matters"
+          aria-label="Chapter 2: The First Step Matters"
+        >
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path
+              class="rail-stroke"
+              d="M5 22H10V17H15V12H20V7H24"
+            />
+            <path class="rail-stroke" d="M5 22H24" />
+          </svg>
+        </button>
+        <span class="ui-rail__seg" aria-hidden="true"></span>
+
+        <button
+          class="ui-rail__pt"
+          data-chapter-idx="2"
+          type="button"
+          title="III · Where Vision Meets Endurance"
+          aria-label="Chapter 3: Where Vision Meets Endurance"
+        >
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle class="rail-stroke" cx="14" cy="14" r="5.5" />
+            <path
+              class="rail-stroke"
+              d="M14 4V6.5M14 21.5V24M4 14H6.5M21.5 14H24M7 7L8.8 8.8M19.2 19.2L21 21M21 7L19.2 8.8M8.8 19.2L7 21"
+            />
+          </svg>
+        </button>
+        <span class="ui-rail__seg" aria-hidden="true"></span>
+
+        <button
+          class="ui-rail__pt"
+          data-chapter-idx="3"
+          type="button"
+          title="IV · Opening Doors To Tomorrow"
+          aria-label="Chapter 4: Opening Doors To Tomorrow"
+        >
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path class="rail-stroke" d="M7 23V6H21V23" />
+            <path class="rail-stroke" d="M14 6V23" />
+            <path class="rail-stroke" d="M5 23H23" />
+            <circle cx="11.5" cy="14.5" r="0.9" fill="currentColor" />
+            <circle cx="16.5" cy="14.5" r="0.9" fill="currentColor" />
+          </svg>
+        </button>
+        <span class="ui-rail__seg" aria-hidden="true"></span>
+
+        <button
+          class="ui-rail__pt"
+          data-chapter-idx="4"
+          type="button"
+          title="V · Building What's Never Been Built"
+          aria-label="Chapter 5: Building What's Never Been Built"
+        >
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path
+              class="rail-stroke"
+              d="M4 23V12C4 7.5 8.5 5 14 5C19.5 5 24 7.5 24 12V23"
+            />
+            <path
+              class="rail-stroke"
+              d="M9 23V13.5C9 10.7 11.2 9 14 9C16.8 9 19 10.7 19 13.5V23"
+            />
+            <path class="rail-stroke" d="M3 23H25" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Active Chapter Content -->
+      <main class="ui-content" id="ui-content" data-chapter="0" data-side="left">
+        <div class="ui-chapter" id="ui-chapter-tag">
+          CHAPTER <span class="ui-chapter__num" id="ui-chapter-num">01</span>
+        </div>
+        <h1 class="ui-title" id="ui-chapter-title">
+          Where Vision Becomes Legacy
+        </h1>
+        <button class="ui-know" id="btn-know-more" type="button">
+          <span class="ui-know__ring" aria-hidden="true">
+            <span class="ui-know__glide"></span>
+            <svg viewBox="0 0 12 14" fill="none" aria-hidden="true">
+              <path d="M2 1.5L10.5 7L2 12.5V1.5Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="ui-know__label" id="ui-know-label">KNOW MORE</span>
+        </button>
+      </main>
+
+      <!-- Scroll To Discover Cue (Chapter 1 initial state) -->
+      <div class="ui-cue" id="ui-cue" aria-hidden="true">
+        <div class="ui-cue__icon">
+          <svg viewBox="0 0 61 62" fill="none">
+            <circle
+              cx="30.5"
+              cy="31"
+              r="29.5"
+              stroke="#F5F2EC"
+              stroke-opacity="0.45"
+              stroke-width="1"
+            />
+            <path
+              class="ui-cue__arrow"
+              d="M30.5 21V40M30.5 40L24.5 34M30.5 40L36.5 34"
+              stroke="#F5F2EC"
+              stroke-width="1.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <span class="ui-cue__text">Scroll To Discover</span>
+      </div>
+
+      <!-- About Modal -->
+      <section
+        class="ui-about"
+        id="ui-about"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="about-heading"
+        aria-hidden="true"
+      >
+        <button
+          class="ui-about__close"
+          id="btn-about-close"
+          type="button"
+          aria-label="Close About"
+        >
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path
+              d="M3 3L15 15M15 3L3 15"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <div class="ui-about__inner">
+          <div class="ui-about__brand">
+            <svg
+              class="ui-about__wordmark"
+              viewBox="0 0 360 64"
+              aria-label="ORVAE"
+            >
+              <defs>
+                <linearGradient
+                  id="about-gild"
+                  x1="0%"
+                  y1="0%"
+                  x2="200%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stop-color="#9c4422" />
+                  <stop offset="28%" stop-color="#e3a85f" />
+                  <stop offset="50%" stop-color="#f2c27a" />
+                  <stop offset="72%" stop-color="#c4622d" />
+                  <stop offset="100%" stop-color="#9c4422" />
+                  <animate
+                    attributeName="x1"
+                    values="-100%;100%"
+                    dur="8s"
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="x2"
+                    values="100%;300%"
+                    dur="8s"
+                    repeatCount="indefinite"
+                  />
+                </linearGradient>
+              </defs>
+              <text
+                x="180"
+                y="48"
+                text-anchor="middle"
+                font-family="'Marcellus', Georgia, serif"
+                font-size="50"
+                letter-spacing="10"
+                fill="url(#about-gild)"
+              >
+                ORVAE
+              </text>
+            </svg>
+          </div>
+
+          <div class="ui-about__main">
+            <div class="ui-about__chip" id="about-heading">
+              <span class="ui-about__rule"></span>
+              <span>ABOUT US</span>
+              <span class="ui-about__rule"></span>
+            </div>
+            <p class="ui-about__copy">
+              ORVAE is an investment firm for architecture, real estate and the
+              builders behind them. We back people and places made to last for
+              generations. This is a concept project: an immersive journey
+              through what we believe.
+            </p>
+          </div>
+
+          <footer class="ui-about__credits">
+            <span>
+              Designed &amp; developed by
+              <a
+                href="https://www.linkedin.com/company/undream-studio/about/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >UNDREAM STUDIO</a
+              >
+              &middot; Scene Creation &amp; Animation by
+              <a
+                href="https://www.instagram.com/thecreativeady/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Atharva Yadav</a
+              >
+            </span>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <!-- Story / Voiceover Mode Subtitles & Close -->
+    <div id="story-subtitles" aria-live="polite" aria-hidden="true">
+      <div class="story-sub__wrap" id="story-sub-wrap"></div>
+      <div class="story-sub__fuse">
+        <div class="story-sub__fuse-fill" id="story-fuse-fill"></div>
+      </div>
+    </div>
+
+    <button id="story-close" type="button" aria-label="Close Story Mode">
+      <span>CLOSE</span>
+    </button>
+
+    <!-- Preloader & Entry Gate -->
+    <div id="preloader" aria-label="ORVAE Loading">
+      <div class="preloader__veins" aria-hidden="true"></div>
+      <div class="preloader__stage" id="preloader-stage">
+        <div class="preloader__wordmark" id="preloader-wordmark">
+          <span class="preloader__carve" aria-hidden="true">ORVAE</span>
+          <span class="preloader__gild" id="preloader-gild">ORVAE</span>
+        </div>
+
+        <button
+          class="preloader__enter"
+          id="btn-enter"
+          type="button"
+          aria-label="Enter ORVAE World"
+        >
+          <span class="preloader__rule preloader__rule--l"></span>
+          <span class="preloader__enter-text">ENTER ORVAE WORLD</span>
+          <span class="preloader__rule preloader__rule--r"></span>
+        </button>
+      </div>
+      <div class="preloader__bar">
+        <div class="preloader__bar-fill" id="preloader-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="ox-cursor" id="ox-cursor" aria-hidden="true">
+      <div class="ox-cursor__dot"></div>
+      <svg class="ox-cursor__ring" viewBox="0 0 120 120">
+        <circle class="ox-cursor__track" cx="60" cy="60" r="52" />
+        <circle class="ox-cursor__arc" cx="60" cy="60" r="52" />
+      </svg>
+      <div class="ox-cursor__label">HOLD TO DISCOVER</div>
+    </div>
+
+    <!-- Scroll Spacer for Lenis -->
+    <div id="scroll-content" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
